@@ -2,7 +2,7 @@
 (function () {
   var links = [
     { href: '/',       label: 'Studio' },
-    { href: '/blog/',  label: 'Blog' },
+    { href: '/plug/',  label: 'Plug' },
     { href: '/terms/', label: 'Terms &amp; Conditions' },
     { href: '/privacy/', label: 'Privacy Policy' },
     { href: 'mailto:contact@nocturne.build', label: 'Contact' },
