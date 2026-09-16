@@ -2,7 +2,6 @@
 (function () {
   var links = [
     { href: '/',       label: 'Studio' },
-    { href: '/plug/',  label: 'Plug' },
     { href: '/terms/', label: 'Terms &amp; Conditions' },
     { href: '/privacy/', label: 'Privacy Policy' },
     { href: 'mailto:contact@nocturne.build', label: 'Contact' },
@@ -42,7 +41,7 @@
 
   var copy = document.createElement('div');
   copy.className = 'footer-copy';
-  copy.innerHTML = 'Copyright &copy; 2025 Nocturne Games';
+  copy.innerHTML = 'Copyright &copy; ' + new Date().getFullYear() + ' Nocturne Games';
   footer.appendChild(copy);
 
   document.currentScript.replaceWith(footer);

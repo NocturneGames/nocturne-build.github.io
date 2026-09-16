@@ -2,7 +2,6 @@
 (function () {
   var links = [
     { href: '/',      label: 'Studio' },
-    { href: '/plug/', label: 'Plug' },
   ];
 
   var path = window.location.pathname;

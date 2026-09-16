@@ -3,14 +3,17 @@
 <head>
   <meta charset="utf-8"/>
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Nocturne Games — Independent Mobile Studio</title>
-  <meta name="description" content="Nocturne Games builds management and simulation games for mobile — deep, rewarding experiences for players tired of hypercasual."/>
-  <meta property="og:title" content="Nocturne Games — Independent Mobile Studio"/>
-  <meta property="og:description" content="Management games built for players who want more."/>
-  <meta property="og:image" content="/assets/banner.png"/>
+  <title>Nocturne Games</title>
+  <meta name="description" content="Nocturne Games is an independent studio. We make games that let you play the lives you'll never live."/>
+  <meta property="og:title" content="Nocturne Games"/>
+  <meta property="og:description" content="Play the lives you'll never live."/>
+  <meta property="og:image" content="https://nocturne.games/assets/banner.png"/>
   <meta property="og:type" content="website"/>
   <meta name="twitter:card" content="summary_large_image"/>
-  <link rel="stylesheet" href="/assets/style.css"/>
+  <meta name="theme-color" content="#fa92f8"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&display=swap"/>
   <link rel="icon" href="/assets/favicon/favicon.ico" sizes="any"/>
   <link rel="icon" type="image/png" sizes="96x96" href="/assets/favicon/favicon-96x96.png"/>
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon/favicon-32x32.png"/>
@@ -18,55 +21,176 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/favicon-180x180.png"/>
   <link rel="manifest" href="/assets/favicon/site.webmanifest"/>
   <style>
-    .app-card-single {
-      display: block;
-      background-color: #101010;
-      border: 1px solid #1c1c1c;
-      border-radius: 12px;
-      padding: 28px 32px;
-      margin-top: 28px;
-      transition: border-color 0.15s, background-color 0.15s;
+    :root {
+      --pink: #fa92f8;
+      --black: #0a0a0a;
+      --paper: #fdfbf5;
+      --muted: #9a978f;
+      --line: #222;
     }
-    .app-card-single:hover { border-color: #2e2e2e; background-color: #141414; }
-    .app-card-single .app-icon { width: 72px; height: 72px; border-radius: 16px; margin-bottom: 20px; }
-    .app-card-single .app-name { font-size: 1.3rem; margin-bottom: 10px; }
-    .app-card-single .app-desc { font-size: 0.92rem; line-height: 1.7; color: #888; margin-bottom: 20px; }
-    .app-card-single .app-badge { font-size: 0.8rem; color: #666; }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { height: 100%; }
+    body {
+      margin: 0;
+      min-height: 100%;
+      background: var(--black);
+      color: var(--paper);
+      font-family: 'Space Grotesk', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--pink); outline-offset: 4px; border-radius: 4px; }
+
+    /* Hero: the logo banner is pink on pink, so only the mark shows */
+    .hero {
+      background: var(--pink);
+      color: var(--black);
+      min-height: 72vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12vh 16px 10vh;
+      text-align: center;
+    }
+    .hero img {
+      display: block;
+      width: min(1100px, 92vw);
+      height: auto;
+    }
+    .hero h1 {
+      margin: clamp(28px, 5vh, 56px) 0 0;
+      font-size: clamp(1.5rem, 3.4vw, 2.4rem);
+      font-weight: 500;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      max-width: 22ch;
+      text-wrap: balance;
+    }
+
+    /* Plug */
+    .game {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: clamp(64px, 10vh, 120px) 16px clamp(56px, 8vh, 96px);
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      gap: clamp(28px, 5vw, 64px);
+      align-items: center;
+    }
+    .game img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 14px;
+    }
+    .title { display: inline-flex; align-items: center; gap: 16px; margin-bottom: 18px; text-align: left; }
+    .game .icon { width: 64px; height: 64px; border-radius: 15px; flex-shrink: 0; }
+    .game h2 {
+      margin: 0;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+    }
+    .game .sub {
+      margin: 2px 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+    .game p.desc {
+      margin: 0 0 28px;
+      color: #cfccc4;
+      font-size: 1.02rem;
+      line-height: 1.7;
+      max-width: 44ch;
+    }
+    .stores {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .store {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 18px 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      font-size: 0.92rem;
+      font-weight: 500;
+      line-height: 1;
+      white-space: nowrap;
+      transition: border-color .15s, color .15s;
+    }
+    .store svg { width: 18px; height: 18px; fill: currentColor; flex-shrink: 0; }
+    .store:hover { border-color: var(--pink); color: var(--pink); }
+
+    footer {
+      border-top: 1px solid #161616;
+      padding: 28px 16px 36px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px 28px;
+      color: #6a6862;
+      font-size: 0.82rem;
+    }
+    footer a:hover { color: var(--paper); }
+
+    @media (max-width: 640px) {
+      .hero { min-height: 60vh; padding: 10vh 16px 8vh; }
+      .title { display: flex; justify-content: center; }
+      .game { grid-template-columns: 1fr; text-align: center; }
+      .game img { width: 68%; max-width: 300px; margin: 0 auto; }
+      .game p.desc { margin-left: auto; margin-right: auto; }
+      .stores { justify-content: center; }
+    }
   </style>
 </head>
 <body>
-  <script src="/assets/nav.js"></script>
 
-  <div class="container">
+  <section class="hero">
+    <img src="/assets/logo-banner.png" alt="Nocturne Games" width="1584" height="396" fetchpriority="high"/>
+    <h1>Play the lives you'll never live.</h1>
+  </section>
 
-    <img src="/assets/banner.png" alt="Nocturne Games" class="banner"/>
-
-    <h1>Mobile games<br/>worth your time.</h1>
-
-    <p>
-      <strong>Nocturne Games is an independent mobile studio.</strong>
-      We make games with real depth — the kind you actually want to come back to.
-    </p>
-
-    <hr class="delimiter"/>
-
-    <h2>Our game</h2>
-
-    <a class="app-card-single" href="/plug/">
-      <img class="app-icon" src="/assets/images/icon-plug.jpg" alt="Plug icon"/>
-      <div class="app-name" style="color:#fdfbf5;font-weight:700;font-family:'Space Grotesk',sans-serif;">Plug</div>
-      <div class="app-desc">
-        A real-time management game set in your actual city. Build a supply chain, recruit a crew, manage your operations across a live map of real streets and real neighborhoods.
-        Deep economy, real consequences, no hand-holding. The game your city deserves.
+  <section class="game">
+    <img src="/assets/images/plug-vertical.png" alt="Plug: Build Your Empire" width="748" height="896" loading="lazy"/>
+    <div>
+      <div class="title">
+        <img class="icon" src="/assets/images/icon-plug.png" alt="" width="512" height="512"/>
+        <div>
+          <h2>Plug</h2>
+          <p class="sub">Build your empire</p>
+        </div>
       </div>
-      <div class="app-badge">
-        Learn more &rarr;
+      <p class="desc">A real-time management game on a live map of your actual city. Build the supply chain, claim the streets, launder the cash and keep the heat off.</p>
+      <div class="stores">
+        <a class="store" href="https://apps.apple.com/us/app/plug-build-your-empire-irl/id6761916606" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>
+          App Store
+        </a>
+        <a class="store" href="https://play.google.com/store/apps/details?id=rodeo.zebra.cartel" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg>
+          Google Play
+        </a>
+        <a class="store" href="https://store.steampowered.com/app/2649300/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>
+          Steam
+        </a>
       </div>
-    </a>
+    </div>
+  </section>
 
-  </div>
-
-  <script src="/assets/footer.js"></script>
+  <footer>
+    <a href="/terms/">Terms</a>
+    <a href="/privacy/">Privacy</a>
+    <a href="mailto:contact@nocturne.build">Contact</a>
+    <span>&copy; 2026 Nocturne Games</span>
+  </footer>
 
 </body>
 </html>
